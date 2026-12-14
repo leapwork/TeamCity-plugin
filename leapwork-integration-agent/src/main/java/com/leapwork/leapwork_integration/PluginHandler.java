@@ -330,7 +330,10 @@ public final class PluginHandler {
 				String.format(Messages.RUN_SCHEDULE_URI, scheduleId.toString()), scheduleVariablesRequestPart);
 		try {
 			logger.message("Leapwork request URL: " + uri);
-			Response response = client.preparePut(uri).setHeader("AccessKey", accessKey).setBody("").execute().get();
+			Response response = client.preparePut(uri)
+					.setHeader("AccessKey", accessKey)
+					.setHeader("X-Leapwork-Client", "TeamCity")
+					.setBody("").execute().get();
 
 			switch (response.getStatusCode()) {
 			case 200:
